@@ -1,0 +1,100 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"  // Use "postgresql" for Supabase
+  url      = "file:./dev.db"
+}
+
+model Buyer {
+  id            String    @id @default(uuid())
+  fullName      String
+  email         String?
+  phone         String
+  city          City
+  propertyType  PropertyType
+  bhk           BHK?
+  purpose       Purpose
+  budgetMin     Int?
+  budgetMax     Int?
+  timeline      Timeline
+  source        Source
+  status        Status    @default(New)
+  notes         String?
+  tags         String?     // Store tags as comma-separated string
+  ownerId      String
+  updatedAt    DateTime @updatedAt
+}
+
+
+model BuyerHistory {
+  id         String   @id @default(uuid())
+  buyerId    String
+  changedBy  String
+  changedAt  DateTime @default(now())
+  diff       Json
+}
+
+enum City {
+  Chandigarh
+  Mohali
+  Zirakpur
+  Panchkula
+  Other
+}
+
+enum PropertyType {
+  Apartment
+  Villa
+  Plot
+  Office
+  Retail
+}
+
+enum BHK {
+  Studio
+  One
+  Two
+  Three
+  Four
+}
+
+
+enum Purpose {
+  Buy
+  Rent
+}
+
+enum Timeline {
+  ZeroToThreeM
+  ThreeToSixM
+  MoreThanSixM
+  Exploring
+}
+
+
+enum Source {
+  Website
+  Referral
+  Walk_in
+  Call
+  Other
+}
+
+enum Status {
+  New
+  Qualified
+  Contacted
+  Visited
+  Negotiation
+  Converted
+  Dropped
+}
+
